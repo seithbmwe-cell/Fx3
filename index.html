@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>EA Trading Dojo</title>
+<meta name="theme-color" content="#080810" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<style>
+  html, body { margin:0; padding:0; background:#080810; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+  #root { min-height: 100vh; }
+  * { -webkit-user-select: none; user-select: none; }
+  input, textarea { -webkit-user-select: text; user-select: text; }
+</style>
+
+<style>
+body{
+background:
+radial-gradient(circle at 20% 20%, rgba(0,180,255,.18), transparent 35%),
+radial-gradient(circle at 80% 10%, rgba(140,0,255,.18), transparent 35%),
+linear-gradient(180deg,#070b14,#0d1220)!important;
+}
+</style></head>
+<body>
+<div id="root">
+  <div style="color:#555;font-family:monospace;text-align:center;padding-top:40vh;">Loading EA Trading Dojo…</div>
+</div>
+
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.0/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react" src="./dojo.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+  // Mount once dojo.jsx has registered its component on window
+  window.addEventListener("DOMContentLoaded", () => {
+    const tryMount = () => {
+      if (window.EATradingDojo) {
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(React.createElement(window.EATradingDojo));
+      } else {
+        setTimeout(tryMount, 50);
+      }
+    };
+    tryMount();
+  });
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
